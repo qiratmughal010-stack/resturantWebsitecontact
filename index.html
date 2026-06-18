@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavor Haven - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fefaf5;
+            color: #1e1e1e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2d2f36;
+        }
+
+        .section-title span {
+            color: #e67e22;
+            border-bottom: 4px solid #e67e22;
+            padding-bottom: 6px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            font-weight: bold;
+            padding: 14px 34px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #cf711f;
+            transform: scale(1.05);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: #e67e22;
+        }
+
+        .brand-name {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2c3e2f;
+        }
+
+        .brand-name span {
+            color: #e67e22;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2d2f36;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+
+        .nav-links a.active {
+            color: #e67e22;
+        }
+
+        .menu-icon {
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: none;
+            color: #e67e22;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(105deg, #fff7f0, #fde9e0);
+            padding: 60px 0;
+            border-radius: 0 0 40px 40px;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: #2d2f36;
+        }
+
+        .hero-content h1 span {
+            color: #e67e22;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #5a5a5a;
+            margin-bottom: 25px;
+        }
+
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-img img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 30px;
+        }
+
+        /* Featured Dishes */
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .dish-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            padding-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+
+        .dish-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .dish-card h3 {
+            font-size: 1.4rem;
+            margin: 15px 0 8px;
+        }
+
+        .dish-card p {
+            color: #7f8c8d;
+            padding: 0 15px;
+            font-size: 0.95rem;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: #e67e22;
+            margin: 10px 0;
+            display: inline-block;
+        }
+
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 2.8rem;
+            color: #e67e22;
+            background: #fff0e4;
+            padding: 20px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .feature-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: #5f5f5f;
+        }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px 25px;
+            flex: 1;
+            min-width: 260px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+            border: 1px solid #f0e2d8;
+        }
+
+        .testimonial-card .stars {
+            color: #e67e22;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin: 10px 0 15px;
+            color: #3e3e3e;
+            line-height: 1.6;
+        }
+
+        .customer-name {
+            font-weight: bold;
+            color: #2d2f36;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1e2a23;
+            color: #f0ede8;
+            padding: 50px 0 25px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-col h3, .footer-col h4 {
+            margin-bottom: 15px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #cccbc8;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-col a:hover {
+            color: #e67e22;
+        }
+
+        .social-links a {
+            font-size: 1.4rem;
+            margin-right: 18px;
+            color: #e67e22;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #3e4a44;
+            font-size: 0.85rem;
+        }
+
+        /* Back to Top (Bonus) */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #e67e22;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #cf711f;
+            transform: translateY(-3px);
+        }
+
+        /* Scroll Animation (Bonus) */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: white;
+                width: 70%;
+                height: 100vh;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                gap: 25px;
+                transition: 0.3s;
+                box-shadow: 2px 0 20px rgba(0,0,0,0.05);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .btn-primary {
+                padding: 10px 24px;
+                font-size: 0.95rem;
+            }
+
+            .hero-img img {
+                max-width: 300px;
+            }
+
+            .dish-card img {
+                height: 160px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo-area">
+                <i class="fas fa-utensils logo-icon"></i>
+                <div class="brand-name">FLAVOR <span>HAVEN</span></div>
+            </div>
+            <div class="menu-icon" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Savor the Art of <br><span>Gastronomy</span></h1>
+                <p>Experience bold flavors, farm-fresh ingredients, and unforgettable moments. Where every dish tells a story.</p>
+                <a href="#" class="btn-primary">Explore Menu <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-img">
+                <img src="https://images.pexels.com/photos/704569/pexels-photo-704569.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hero dish">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><span>Featured</span> Dishes</h2>
+            <div class="dishes-grid">
+                <div class="dish-card fade-up">
+                    <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600" alt="BBQ Burger">
+                    <h3>Smoky BBQ Burger</h3>
+                    <p>Angus beef, smoked cheddar, onion rings, signature BBQ sauce.</p>
+                    <div class="price">$14.90</div>
+                </div>
+                <div class="dish-card fade-up">
+                    <img src="https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Truffle Pizza">
+                    <h3>Truffle Mushroom Pizza</h3>
+                    <p>Wild mushrooms, truffle oil, mozzarella, fresh arugula.</p>
+                    <div class="price">$18.50</div>
+                </div>
+                <div class="dish-card fade-up">
+                    <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Roasted Chicken">
+                    <h3>Herb Roasted Chicken</h3>
+                    <p>Free-range chicken, lemon zest, rosemary, garlic butter.</p>
+                    <div class="price">$21.90</div>
+                </div>
+                <div class="dish-card fade-up">
+                    <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tiramisu">
+                    <h3>Classic Tiramisu</h3>
+                    <p>Mascarpone, espresso, cocoa dusted layers — Italian delight.</p>
+                    <div class="price">$8.90</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section style="background: #fff6ef;">
+        <div class="container">
+            <h2 class="section-title"><span>Why</span> Choose Us</h2>
+            <div class="features-grid">
+                <div class="feature-item fade-up">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Fresh Ingredients</h4>
+                    <p>Locally sourced, organic, and sustainable produce delivered daily.</p>
+                </div>
+                <div class="feature-item fade-up">
+                    <i class="fas fa-chef-hat"></i>
+                    <h4>Master Chefs</h4>
+                    <p>World-class culinary team crafting authentic flavors with passion.</p>
+                </div>
+                <div class="feature-item fade-up">
+                    <i class="fas fa-clock"></i>
+                    <h4>Fast Service</h4>
+                    <p>Efficient kitchen & warm hospitality — minimal wait times.</p>
+                </div>
+                <div class="feature-item fade-up">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Cozy Ambiance</h4>
+                    <p>Elegant dining space perfect for family, dates, or celebrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><span>Customer</span> Testimonials</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card fade-up">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Absolutely incredible! The flavors are amazing. Flavor Haven is my new favorite spot."</p>
+                    <div class="customer-name">— Sarah M.</div>
+                </div>
+                <div class="testimonial-card fade-up">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Their truffle pizza and tiramisu are perfection. Highly recommend for food lovers!"</p>
+                    <div class="customer-name">— James K.</div>
+                </div>
+                <div class="testimonial-card fade-up">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Warm staff and cozy vibe. The herb chicken was juicy and flavorful. Will come back!"</p>
+                    <div class="customer-name">— Elena R.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3><i class="fas fa-utensils"></i> Flavor Haven</h3>
+                    <p>Where passion meets plate. Serving happiness since 2010.</p>
+                    <div class="social-links" style="margin-top: 15px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Gourmet Street, NY 10001</p>
+                    <p><i class="fas fa-phone-alt"></i> +1 (212) 555-7890</p>
+                    <p><i class="fas fa-envelope"></i> hello@flavorhaven.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <p>Mon - Thu: 11:00 AM – 10:00 PM</p>
+                    <p>Fri - Sun: 11:00 AM – 11:30 PM</p>
+                    <p>Happy Hour: 4pm – 7pm Daily</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Flavor Haven. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Back to Top Button
+        const backBtn = document.getElementById('backToTopBtn');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 400) {
+                backBtn.classList.add('show');
+            } else {
+                backBtn.classList.remove('show');
+            }
+        });
+
+        backBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Scroll Animations
+        const fadeElements = document.querySelectorAll('.fade-up');
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        fadeElements.forEach(function(el) {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>

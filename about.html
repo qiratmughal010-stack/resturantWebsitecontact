@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavor Haven - About</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fefaf5;
+            color: #1e1e1e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2d2f36;
+        }
+
+        .section-title span {
+            color: #e67e22;
+            border-bottom: 4px solid #e67e22;
+            padding-bottom: 6px;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: #e67e22;
+        }
+
+        .brand-name {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2c3e2f;
+        }
+
+        .brand-name span {
+            color: #e67e22;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2d2f36;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+
+        .nav-links a.active {
+            color: #e67e22;
+        }
+
+        .menu-icon {
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: none;
+            color: #e67e22;
+        }
+
+        .about-intro {
+            background: linear-gradient(105deg, #fff7f0, #fde9e0);
+            padding: 60px 0;
+            border-radius: 0 0 40px 40px;
+        }
+
+        .about-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #2d2f36;
+        }
+
+        .about-text h2 span {
+            color: #e67e22;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: #5a5a5a;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .story-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #f0e2d8;
+        }
+
+        .story-card h3 {
+            font-size: 1.4rem;
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+
+        .story-card p {
+            color: #5a5a5a;
+            line-height: 1.8;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #f0e2d8;
+        }
+
+        .mv-card i {
+            font-size: 3rem;
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+
+        .mv-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #2d2f36;
+        }
+
+        .mv-card p {
+            color: #5a5a5a;
+            line-height: 1.8;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #f0e2d8;
+            transition: 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .team-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid #e67e22;
+        }
+
+        .team-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #2d2f36;
+        }
+
+        .team-card p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #f0e2d8;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #e67e22;
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            font-size: 1.05rem;
+            color: #5a5a5a;
+        }
+
+        .footer {
+            background: #1e2a23;
+            color: #f0ede8;
+            padding: 50px 0 25px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-col h3, .footer-col h4 {
+            margin-bottom: 15px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #cccbc8;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-col a:hover {
+            color: #e67e22;
+        }
+
+        .social-links a {
+            font-size: 1.4rem;
+            margin-right: 18px;
+            color: #e67e22;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #3e4a44;
+            font-size: 0.85rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #e67e22;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #cf711f;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: white;
+                width: 70%;
+                height: 100vh;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                gap: 25px;
+                transition: 0.3s;
+                box-shadow: 2px 0 20px rgba(0,0,0,0.05);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .about-text h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-text h2 {
+                font-size: 1.6rem;
+            }
+
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+
+            .team-card img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo-area">
+                <i class="fas fa-utensils logo-icon"></i>
+                <div class="brand-name">FLAVOR <span>HAVEN</span></div>
+            </div>
+            <div class="menu-icon" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="about-intro">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2>Welcome to <span>Flavor Haven</span></h2>
+                <p>Flavor Haven is a modern restaurant dedicated to bringing you the finest culinary experiences. Since 2010, we have been serving delicious, fresh, and authentic dishes made with love and passion.</p>
+                <p>Our chefs use only the freshest ingredients, sourced locally and sustainably, to create memorable meals that delight your senses. From our kitchen to your table, we ensure every dish tells a story.</p>
+                <p>Join us and become part of the Flavor Haven family. We promise an unforgettable dining experience every time.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Restaurant Interior">
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Our <span>Story</span></h2>
+            <div class="story-grid">
+                <div class="story-card">
+                    <h3>How We Started</h3>
+                    <p>Flavor Haven began as a small family kitchen with a dream to share authentic flavors with the world. Our founder, Chef Maria, started cooking at the age of 12 and never stopped. With years of experience and a passion for food, she opened Flavor Haven in 2010 with just 10 tables and a big vision.</p>
+                </div>
+                <div class="story-card">
+                    <h3>Our Journey</h3>
+                    <p>Over the years, we have grown into a beloved restaurant that serves thousands of happy customers. We have won multiple awards for our innovative dishes and exceptional service. Today, Flavor Haven is a place where families, friends, and food lovers come together to enjoy amazing meals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #fff6ef;">
+        <div class="container">
+            <h2 class="section-title">Mission &amp; <span>Vision</span></h2>
+            <div class="mission-vision">
+                <div class="mv-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To create delicious, high-quality food that brings people together. We strive to provide exceptional service and a warm, welcoming atmosphere that makes every guest feel at home.</p>
+                </div>
+                <div class="mv-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>To become a globally recognized restaurant brand known for innovation, authenticity, and sustainability. We aim to inspire a love for good food and create memorable dining experiences worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Meet Our <span>Team</span></h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.Fd9FpzhrFkFZ3wN-uBD3lwHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Chef Maria">
+                    <h4>Chef Maria</h4>
+                    <p>Founder & Head Chef</p>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Chef John">
+                    <h4>Chef John</h4>
+                    <p>Executive Chef</p>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.pexels.com/photos/2380794/pexels-photo-2380794.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Chef Emily">
+                    <h4>Chef Emily</h4>
+                    <p>Pastry Chef</p>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.pexels.com/photos/3758101/pexels-photo-3758101.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Manager David">
+                    <h4>David Wilson</h4>
+                    <p>Restaurant Manager</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #fefaf5;">
+        <div class="container">
+            <h2 class="section-title">Our <span>Gallery</span></h2>
+            <div class="gallery-grid">
+                <img src="https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Restaurant Interior">
+                <img src="https://images.pexels.com/photos/704569/pexels-photo-704569.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Delicious Food">
+                <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Burger">
+                <img src="https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Pizza">
+                <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Chicken">
+                <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dessert">
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #fff6ef;">
+        <div class="container">
+            <h2 class="section-title">Our <span>Statistics</span></h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>15+</h3>
+                    <p>Years of Service</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50K+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>25+</h3>
+                    <p>Awards Won</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Delicious Dishes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3><i class="fas fa-utensils"></i> Flavor Haven</h3>
+                    <p>Where passion meets plate. Serving happiness since 2010.</p>
+                    <div class="social-links" style="margin-top: 15px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Gourmet Street, NY 10001</p>
+                    <p><i class="fas fa-phone-alt"></i> +1 (212) 555-7890</p>
+                    <p><i class="fas fa-envelope"></i> hello@flavorhaven.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <p>Mon - Thu: 11:00 AM – 10:00 PM</p>
+                    <p>Fri - Sun: 11:00 AM – 11:30 PM</p>
+                    <p>Happy Hour: 4pm – 7pm Daily</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Flavor Haven. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        const backBtn = document.getElementById('backToTopBtn');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 400) {
+                backBtn.classList.add('show');
+            } else {
+                backBtn.classList.remove('show');
+            }
+        });
+
+        backBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>

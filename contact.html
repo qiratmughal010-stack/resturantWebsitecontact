@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavor Haven - Contact</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fefaf5;
+            color: #1e1e1e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2d2f36;
+        }
+
+        .section-title span {
+            color: #e67e22;
+            border-bottom: 4px solid #e67e22;
+            padding-bottom: 6px;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: #e67e22;
+        }
+
+        .brand-name {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2c3e2f;
+        }
+
+        .brand-name span {
+            color: #e67e22;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2d2f36;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+
+        .nav-links a.active {
+            color: #e67e22;
+        }
+
+        .menu-icon {
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: none;
+            color: #e67e22;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-form h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #2d2f36;
+        }
+
+        .contact-form p {
+            color: #5a5a5a;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #2d2f36;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #f0e2d8;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+            background: #fefaf5;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #e67e22;
+            outline: none;
+            background: white;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-group .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: #e74c3c;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .form-group.success input,
+        .form-group.success textarea {
+            border-color: #27ae60;
+        }
+
+        .btn-submit {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: #cf711f;
+            transform: scale(1.02);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.6rem;
+            color: #2d2f36;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid #f0e2d8;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .info-card i {
+            font-size: 1.8rem;
+            color: #e67e22;
+            width: 50px;
+            height: 50px;
+            background: #fff0e4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-card .info-text h4 {
+            font-size: 1.1rem;
+            color: #2d2f36;
+            margin-bottom: 4px;
+        }
+
+        .info-card .info-text p {
+            color: #5a5a5a;
+        }
+
+        .map-container {
+            margin-top: 40px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+        }
+
+        .footer {
+            background: #1e2a23;
+            color: #f0ede8;
+            padding: 50px 0 25px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-col h3,
+        .footer-col h4 {
+            margin-bottom: 15px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #cccbc8;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-col a:hover {
+            color: #e67e22;
+        }
+
+        .social-links a {
+            font-size: 1.4rem;
+            margin-right: 18px;
+            color: #e67e22;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #3e4a44;
+            font-size: 0.85rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #e67e22;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #cf711f;
+            transform: translateY(-3px);
+        }
+
+        .success-message {
+            background: #27ae60;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: white;
+                width: 70%;
+                height: 100vh;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                gap: 25px;
+                transition: 0.3s;
+                box-shadow: 2px 0 20px rgba(0,0,0,0.05);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .info-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo-area">
+                <i class="fas fa-utensils logo-icon"></i>
+                <div class="brand-name">FLAVOR <span>HAVEN</span></div>
+            </div>
+            <div class="menu-icon" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title"><span>Contact</span> Us</h2>
+            <div class="contact-wrapper">
+
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <p>We'd love to hear from you. Fill out the form and we'll get back to you soon.</p>
+
+                    <form id="contactForm">
+                        <div class="form-group" id="nameGroup">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="Enter your full name">
+                            <div class="error-message">Please enter your full name.</div>
+                        </div>
+
+                        <div class="form-group" id="emailGroup">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email address">
+                            <div class="error-message">Please enter a valid email address.</div>
+                        </div>
+
+                        <div class="form-group" id="subjectGroup">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" placeholder="Enter message subject">
+                            <div class="error-message">Please enter a subject.</div>
+                        </div>
+
+                        <div class="form-group" id="messageGroup">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Write your message here..."></textarea>
+                            <div class="error-message">Please enter your message.</div>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+
+                        <div class="success-message" id="successMessage">
+                            <i class="fas fa-check-circle"></i> Thank you! Your message has been sent.
+                        </div>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="info-text">
+                            <h4>Address</h4>
+                            <p>123 Gourmet Street, Foodie District, NY 10001</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-phone-alt"></i>
+                        <div class="info-text">
+                            <h4>Phone Number</h4>
+                            <p>+1 (212) 555-7890</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <div class="info-text">
+                            <h4>Email Address</h4>
+                            <p>hello@flavorhaven.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="info-text">
+                            <h4>Opening Hours</h4>
+                            <p>Mon - Thu: 11:00 AM – 10:00 PM<br>Fri - Sun: 11:00 AM – 11:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368400567!3d40.71312937933038!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316bb7be4b%3A0x6a0b8f3b5f0a5e8a!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1644262070686!5m2!1sen!2sus" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3><i class="fas fa-utensils"></i> Flavor Haven</h3>
+                    <p>Where passion meets plate. Serving happiness since 2010.</p>
+                    <div class="social-links" style="margin-top: 15px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Gourmet Street, NY 10001</p>
+                    <p><i class="fas fa-phone-alt"></i> +1 (212) 555-7890</p>
+                    <p><i class="fas fa-envelope"></i> hello@flavorhaven.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <p>Mon - Thu: 11:00 AM – 10:00 PM</p>
+                    <p>Fri - Sun: 11:00 AM – 11:30 PM</p>
+                    <p>Happy Hour: 4pm – 7pm Daily</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Flavor Haven. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        const backBtn = document.getElementById('backToTopBtn');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 400) {
+                backBtn.classList.add('show');
+            } else {
+                backBtn.classList.remove('show');
+            }
+        });
+
+        backBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const form = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const subjectInput = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+        const successMsg = document.getElementById('successMessage');
+
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function validateField(input, groupId, errorCondition) {
+            const group = document.getElementById(groupId);
+            if (errorCondition) {
+                group.classList.add('error');
+                group.classList.remove('success');
+                return false;
+            } else {
+                group.classList.remove('error');
+                group.classList.add('success');
+                return true;
+            }
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nameValid = validateField(nameInput, 'nameGroup', nameInput.value.trim() === '');
+            const emailValid = validateField(emailInput, 'emailGroup', !validateEmail(emailInput.value.trim()));
+            const subjectValid = validateField(subjectInput, 'subjectGroup', subjectInput.value.trim() === '');
+            const messageValid = validateField(messageInput, 'messageGroup', messageInput.value.trim() === '');
+
+            if (nameValid && emailValid && subjectValid && messageValid) {
+                successMsg.classList.add('show');
+                form.reset();
+
+                document.querySelectorAll('.form-group').forEach(function(group) {
+                    group.classList.remove('success');
+                    group.classList.remove('error');
+                });
+
+                setTimeout(function() {
+                    successMsg.classList.remove('show');
+                }, 5000);
+            } else {
+                successMsg.classList.remove('show');
+            }
+        });
+
+        nameInput.addEventListener('blur', function() {
+            validateField(nameInput, 'nameGroup', nameInput.value.trim() === '');
+        });
+
+        emailInput.addEventListener('blur', function() {
+            validateField(emailInput, 'emailGroup', !validateEmail(emailInput.value.trim()));
+        });
+
+        subjectInput.addEventListener('blur', function() {
+            validateField(subjectInput, 'subjectGroup', subjectInput.value.trim() === '');
+        });
+
+        messageInput.addEventListener('blur', function() {
+            validateField(messageInput, 'messageGroup', messageInput.value.trim() === '');
+        });
+
+        nameInput.addEventListener('input', function() {
+            if (nameInput.value.trim() !== '') {
+                document.getElementById('nameGroup').classList.remove('error');
+                document.getElementById('nameGroup').classList.add('success');
+            }
+        });
+
+        emailInput.addEventListener('input', function() {
+            if (validateEmail(emailInput.value.trim())) {
+                document.getElementById('emailGroup').classList.remove('error');
+                document.getElementById('emailGroup').classList.add('success');
+            }
+        });
+
+        subjectInput.addEventListener('input', function() {
+            if (subjectInput.value.trim() !== '') {
+                document.getElementById('subjectGroup').classList.remove('error');
+                document.getElementById('subjectGroup').classList.add('success');
+            }
+        });
+
+        messageInput.addEventListener('input', function() {
+            if (messageInput.value.trim() !== '') {
+                document.getElementById('messageGroup').classList.remove('error');
+                document.getElementById('messageGroup').classList.add('success');
+            }
+        });
+    </script>
+
+</body>
+</html>
